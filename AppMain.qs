@@ -80,7 +80,8 @@ namespace AppMain {
         mutable currentGrid = grid;
         for gen in 1..maxGen {
             set currentGrid = NextGeneration(currentGrid, width, height);
-            Message($"\nGeneration {gen}:");
+            Message("");
+            Message($"Generation {gen}:");
             PrintGrid(currentGrid, width, height);
         }
     }
@@ -90,12 +91,22 @@ namespace AppMain {
     @EntryPoint()
     operation Main() : Unit {
         let cfg = GameOfLifeConfig(30, 10, 15);
+
+        if cfg::Width <= 0 or cfg::Height <= 0 {
+            fail "Grid width and height must be greater than zero.";
+        }
+        if cfg::Generations < 0 {
+            fail "Number of generations cannot be negative.";
+        }
+
         Message($"***** Quantum Game of Life: Q# Console App *****");
-        Message($"Grid size: {cfg::Width}x{cfg::Height}, Generations: {cfg::Generations}\n");
+        Message($"Grid size: {cfg::Width}x{cfg::Height}, Generations: {cfg::Generations}");
+        Message("");
 
         let grid = GenerateRandomGrid(cfg::Width, cfg::Height);
         RunGenerations(grid, cfg::Width, cfg::Height, cfg::Generations);
 
-        Message("\n===== End of Simulation =====");
+        Message("");
+        Message("===== End of Simulation =====");
     }
 }
